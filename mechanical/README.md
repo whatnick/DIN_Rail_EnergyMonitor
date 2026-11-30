@@ -112,6 +112,54 @@ equivalents. Its local Molex model is resolved from the unchanged submodule.
 PCB geometry, footprints, electrical files and submodule pin are not edited.
 Package equivalents are visual proxies, not verified manufacturer models.
 
+## Actual-size cardboard template
+
+[`renders/pcb-fit-templates-1to1.pdf`](renders/pcb-fit-templates-1to1.pdf) is one
+A4 portrait page with four actual-size board drawings. The three canonical
+KiCad PCBs are plotted as vector outlines, fabrication/silkscreen markings,
+pad/drill positions and courtyards. Blue back-side geometry is projected
+through the board, not a separate mirrored underside template. Fit power J4
+and meter J5 on their recorded back sides. U4 is the carrier's inherited
+WeMos module footprint; this does not qualify the S3 pinout or seating.
+The S3 drawing comes from the
+[manufacturer V1.0.0 dimensions](https://www.wemos.cc/en/latest/_static/files/dim_s3_mini_pro_v1.0.0.pdf),
+including its stepped outline and mounting holes. It is a dimension view,
+not a front component-placement plot: use the actual S3 module or measured
+TFT, USB and underside blocks.
+
+The generator upgrades the legacy meter format only in a cache copy.
+Stale dimension annotations and zero-length Edge.Cuts marks are excluded
+from plotting copies; canonical boards and submodule revisions are untouched.
+[`renders/pcb-fit-templates-1to1.json`](renders/pcb-fit-templates-1to1.json)
+records source commits/hashes and dimensions measured from the final PDF's
+vector paths. Page count, A4 size, all four outlines and both ruler lengths
+are checked automatically; printer calibration still needs physical measurement.
+
+Print **Actual size / 100%**, disabling fitting, shrinking and borderless
+enlargement. Check the horizontal AND vertical 50 mm rulers with a vernier
+before cutting the centre of the bold outlines and the internal carrier slot.
+Do not cut component bodies or courtyards. Bond the sheet to 1.4/1.6 mm card
+and measure the completed paper/glue/card laminate, not just the bare card.
+Attach real connectors and large components or measured dummy blocks on the
+correct sides, including underside projections, seated gaps and cable bends.
+Follow the assembly sequence printed on the sheet, adding Nano-Fit cable plugs
+only after enclosure insertion. Record contacts, stack height, actual enclosure
+cuts and connector seats with measurements and photographs.
+
+This is an **unpowered geometry trial**. Do not force connectors. Cardboard
+flexibility cannot validate the assumed FR4/riser give, socket retention,
+electrical pin compatibility, isolation or product safety.
+
+Reproduce with normal Python, KiCad 10 and an externally downloaded copy of
+the manufacturer dimension PDF. Python packages: `reportlab>=4,<5`, `svglib`
+and `pymupdf`. Dependencies are not installed or downloaded by the script.
+
+```powershell
+python -B .\mechanical\print_fit_templates.py `
+  --cache "$env:TEMP\din-cardboard-templates" `
+  --s3-dimensions 'C:\CAD\dim_s3_mini_pro_v1.0.0.pdf'
+```
+
 ## Remaining physical and safety gates
 
 Measure the actual enclosure cuts, socket seating, S3 underside clearances

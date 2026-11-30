@@ -1,0 +1,356 @@
+{
+  "page_size_mm": [
+    210,
+    297
+  ],
+  "page_count": 1,
+  "scale": 1,
+  "pdf_sha256": "2e59350dea0dfb6edf1a9c4c468365befb9c75ccfaa23b7d22aaca416bec8889",
+  "boards": {
+    "power": {
+      "source": "KiCAD_PCBs\\din_power_atm90e26\\din_power_atm90e26.kicad_pcb",
+      "commit": "e98d0de505837822fd1c511ef21551f8d532e804",
+      "pcb_sha256": "ae73d82a404831fb694b2fe61e015f3415cf0a84137607cf323f6172f23efecc",
+      "committed_git_blob": "d880562497152520f3addc7177cf74b6b80738ae",
+      "outline_mm": [
+        107.668,
+        45.466,
+        84.65,
+        32.800000000000004
+      ],
+      "back_parts": [
+        {
+          "reference": "R18",
+          "value": "2.4R"
+        },
+        {
+          "reference": "R29",
+          "value": "2.4R"
+        },
+        {
+          "reference": "R30",
+          "value": "2.4R"
+        },
+        {
+          "reference": "R31",
+          "value": "2.4R"
+        },
+        {
+          "reference": "R28",
+          "value": "2.4R"
+        },
+        {
+          "reference": "R26",
+          "value": "1K"
+        },
+        {
+          "reference": "R25",
+          "value": "1K"
+        },
+        {
+          "reference": "R21",
+          "value": "2.4R"
+        },
+        {
+          "reference": "R20",
+          "value": "2.4R"
+        },
+        {
+          "reference": "R19",
+          "value": "2.4R"
+        },
+        {
+          "reference": "R27",
+          "value": "1K"
+        },
+        {
+          "reference": "C1",
+          "value": "33n"
+        },
+        {
+          "reference": "C3",
+          "value": "33n"
+        },
+        {
+          "reference": "C2",
+          "value": "33n"
+        },
+        {
+          "reference": "R6",
+          "value": "220K"
+        },
+        {
+          "reference": "R12",
+          "value": "220K"
+        },
+        {
+          "reference": "R5",
+          "value": "220K"
+        },
+        {
+          "reference": "R7",
+          "value": "220K"
+        },
+        {
+          "reference": "J4",
+          "value": "CONN_02X18"
+        },
+        {
+          "reference": "G1",
+          "value": "LOGO"
+        },
+        {
+          "reference": "R14",
+          "value": "220K"
+        },
+        {
+          "reference": "R13",
+          "value": "220K"
+        },
+        {
+          "reference": "R16",
+          "value": "220K"
+        },
+        {
+          "reference": "R17",
+          "value": "220K"
+        },
+        {
+          "reference": "R22",
+          "value": "220K"
+        },
+        {
+          "reference": "R23",
+          "value": "220K"
+        },
+        {
+          "reference": "R24",
+          "value": "220K"
+        },
+        {
+          "reference": "R15",
+          "value": "220K"
+        },
+        {
+          "reference": "R1",
+          "value": "2.4R"
+        },
+        {
+          "reference": "R4",
+          "value": "2.4R"
+        },
+        {
+          "reference": "R2",
+          "value": "2.4R"
+        },
+        {
+          "reference": "R8",
+          "value": "2.4R"
+        },
+        {
+          "reference": "R9",
+          "value": "2.4R"
+        },
+        {
+          "reference": "R10",
+          "value": "2.4R"
+        },
+        {
+          "reference": "R11",
+          "value": "2.4R"
+        },
+        {
+          "reference": "R3",
+          "value": "2.4R"
+        },
+        {
+          "reference": "LOGO_OSHW1",
+          "value": "Logo_Open_Hardware_Small"
+        },
+        {
+          "reference": "SYM1",
+          "value": "SYM_Flash_Small"
+        },
+        {
+          "reference": "JW1",
+          "value": "Insulated_Wire_Prototype"
+        }
+      ],
+      "page_outline_rect_mm": [
+        15,
+        72.19999999999999,
+        84.65,
+        32.800000000000004
+      ]
+    },
+    "meter": {
+      "source": "KiCAD_PCBs\\din_meter_atm90e26\\din_meter_atm90e26.kicad_pcb",
+      "commit": "9230d0efbb124c0492c8161200cb30ad9d554fdd",
+      "pcb_sha256": "365022ef0c1cc211d5fb3f373655a69ef62bee38141b51d9a181ef5591179fb6",
+      "committed_git_blob": "104b3613dad73024b47ad584f2dd3c7c8cfe9542",
+      "outline_mm": [
+        129.91,
+        58.4,
+        32.0,
+        31.134999999999998
+      ],
+      "back_parts": [
+        {
+          "reference": "J1",
+          "value": "USEL"
+        },
+        {
+          "reference": "J2",
+          "value": "MMD1"
+        },
+        {
+          "reference": "J3",
+          "value": "MMD0"
+        },
+        {
+          "reference": "J6",
+          "value": "USEL"
+        },
+        {
+          "reference": "J7",
+          "value": "MMD1"
+        },
+        {
+          "reference": "J8",
+          "value": "MMD0"
+        },
+        {
+          "reference": "J5",
+          "value": "CONN_01X10"
+        },
+        {
+          "reference": "WARN_0",
+          "value": "WARN_0"
+        },
+        {
+          "reference": "CF1_0",
+          "value": "CF1_0"
+        },
+        {
+          "reference": "CF2_0",
+          "value": "CF2_0"
+        },
+        {
+          "reference": "IRQ_0",
+          "value": "IRQ_0"
+        },
+        {
+          "reference": "ZX_0",
+          "value": "ZX_0"
+        },
+        {
+          "reference": "CF2_1",
+          "value": "CF2_1"
+        },
+        {
+          "reference": "CF1_1",
+          "value": "CF1_1"
+        },
+        {
+          "reference": "WARN_1",
+          "value": "WARN_1"
+        },
+        {
+          "reference": "ZX_1",
+          "value": "ZX_1"
+        },
+        {
+          "reference": "IRQ_1",
+          "value": "IRQ_1"
+        },
+        {
+          "reference": "G1",
+          "value": "LOGO"
+        },
+        {
+          "reference": "LOGO1",
+          "value": "Logo_Open_Hardware_Small"
+        },
+        {
+          "reference": "SYM1",
+          "value": "SYM_Flash_Small"
+        }
+      ],
+      "page_outline_rect_mm": [
+        115,
+        73.86500000000001,
+        32.0,
+        31.134999999999998
+      ]
+    },
+    "host": {
+      "source": "KiCAD_PCBs\\din_isolated_SPI\\din_isolated_SPI.kicad_pcb",
+      "commit": "f22204c8d721195e13e4af4151c40e2a82439126",
+      "pcb_sha256": "2ae4209f5b09aa797294ed6edcf26e378d96af7d00e4f271ce1e13bc153f9d6c",
+      "committed_git_blob": "a2e88af0efb85fb08331c36e9ab167fadde500ef",
+      "outline_mm": [
+        116.84,
+        50.927,
+        31.75,
+        40.513
+      ],
+      "back_parts": [
+        {
+          "reference": "U4",
+          "value": "WeMos_mini"
+        },
+        {
+          "reference": "G1",
+          "value": "LOGO"
+        },
+        {
+          "reference": "LOGO1",
+          "value": "Logo_Open_Hardware_Small"
+        }
+      ],
+      "page_outline_rect_mm": [
+        15,
+        141.487,
+        31.75,
+        40.513
+      ]
+    },
+    "s3": {
+      "source_url": "https://www.wemos.cc/en/latest/_static/files/dim_s3_mini_pro_v1.0.0.pdf",
+      "source_sha256": "eadfff340443a634c1c551d22b0a619175569239b61f757558304e623b80b4ab",
+      "outline_size_mm": [
+        25.40000067287021,
+        34.3002292421129
+      ],
+      "page_outline_rect_mm": [
+        122.51487223837111,
+        137.31615454355875,
+        25.40000067287021,
+        34.3002292421129
+      ],
+      "view": "manufacturer dimension view, not front component plot"
+    }
+  },
+  "calibration_rulers_mm": {
+    "horizontal": 50,
+    "vertical": 50
+  },
+  "verified_printed_outline_sizes_mm": {
+    "power": [
+      84.65001178317598,
+      32.7999951256646
+    ],
+    "meter": [
+      32.00000627305772,
+      31.135007392035586
+    ],
+    "host": [
+      31.750010765923392,
+      40.512998708089185
+    ],
+    "s3": [
+      25.40071055094401,
+      34.30128699408637
+    ]
+  }
+}

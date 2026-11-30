@@ -67,6 +67,22 @@ datums have not yet been measured.
 Passing configured electrical checks does **not** establish
 SELV compliance, mains safety or fabrication approval.
 
+### Actual-size cardboard fit trial
+
+[Download the single-page A4, 1:1 PCB template](mechanical/renders/pcb-fit-templates-1to1.pdf)
+for the power, metering, isolated carrier and LOLIN S3 Mini Pro boards.
+Print at **Actual size / 100%**, with page fitting disabled, and measure both
+50 mm rulers before cutting. Black plots show the front; blue plots project
+back-side parts without mirroring the board. Bold outlines include the carrier
+isolation slot. The S3 uses its manufacturer's dimension drawing, not the
+rectangular assembly proxy.
+
+Bond to 1.4/1.6 mm card, measure the finished thickness, and fit connectors and
+large parts or measured dummy blocks on their correct sides. Keep the trial
+unpowered; cardboard compliance cannot validate FR4 flex or connector retention.
+[Reproduction and dry-run guidance](mechanical/README.md#actual-size-cardboard-template)
+and [source hashes / measured PDF dimensions](mechanical/renders/pcb-fit-templates-1to1.json).
+
 ## Connectors BOM
 
 Stereo cable assembly:
