@@ -82,6 +82,8 @@ large parts or measured dummy blocks on their correct sides. Keep the trial
 unpowered; cardboard compliance cannot validate FR4 flex or connector retention.
 [Reproduction and dry-run guidance](mechanical/README.md#actual-size-cardboard-template)
 and [source hashes / measured PDF dimensions](mechanical/renders/pcb-fit-templates-1to1.json).
+For real connectors and large-part fit testing, see the
+[DigiKey import list and assembly notes](mechanical/README.md#fit-test-parts-and-digikey-import).
 
 ## Connectors BOM
 

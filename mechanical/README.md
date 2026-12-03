@@ -160,6 +160,81 @@ python -B .\mechanical\print_fit_templates.py `
   --s3-dimensions 'C:\CAD\dim_s3_mini_pro_v1.0.0.pdf'
 ```
 
+## Fit-test parts and DigiKey import
+
+[`fit-test-digikey.csv`](fit-test-digikey.csv) is a **one-set**, unpowered
+mechanical-test shopping list, not a production BOM. In
+[DigiKey My Lists](https://www.digikey.com/en/mylists/), upload the CSV and map
+`DigiKey Part Number` and `Quantity` if prompted. Review matches, packaging,
+lead times, price, region and quantities before adding to a cart. Multiply
+quantities for additional independent sets; the 20 Nano-Fit contacts provide
+16 positions plus four spares. Prices and stock can change. No order has been
+placed. In the 2026-12-03 DigiKey API check, the specified J1 header, F1
+fuse and Samtec receptacle were out of stock; check backorders and lead times
+before checkout. Other listed main-file parts had stock at the time checked.
+
+| Qty | Board / purpose | Manufacturer part | DigiKey number |
+|---:|---|---|---|
+| 2 | Power J3/J5: 8-position right-angle Nano-Fit PCB headers | Molex `1053141108` | [WM16909-ND](https://www.digikey.com/en/products/detail/molex/1053141108/7693190) |
+| 2 | J3/J5 cable-side 8-position housings, for insertion after seating | Molex `1053081208` | [WM14964-ND](https://www.digikey.com/en/products/detail/molex/1053081208/6131606) |
+| 20 | Nano-Fit tin crimp sockets, 20-22 AWG | Molex `1053002100` | [WM16864CT-ND](https://www.digikey.com/en/products/detail/molex/1053002100/7693143) |
+| 1 | Power J4: PCIe x1 36-position socket; fit on the **back** | Amphenol `10018784-10210TLF` | [609-2029-ND](https://www.digikey.com/en/products/detail/amphenol-cs-fci/10018784-10210TLF/1002344) |
+| 1 | Power J1: six-position right-angle terminal header | Phoenix `1759059` | [277-1099-ND](https://www.digikey.com/en/products/detail/phoenix-contact/1759059/260467) |
+| 1 | Mating six-position terminal plug | Phoenix `1757051` | [277-1015-ND](https://www.digikey.com/en/products/detail/phoenix-contact/1757051/260383) |
+| 1 | Power J2: two-position JST SR/SH battery header | JST `BM02B-SRSS-TB` | [455-1788-1-ND](https://www.digikey.com/en/products/detail/jst-sales-america-inc/BM02B-SRSS-TB/926694) |
+| 1 | J2 mating housing | JST `SHR-02V-S-B` | [455-1377-ND](https://www.digikey.com/en/products/detail/jst-sales-america-inc/SHR-02V-S-B/759866) |
+| 1 | JST SH pre-crimped 6-inch socket-to-socket wire; cut in half for two mock leads | JST `ASSHSSH28K152` | [455-3076-ND](https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASSHSSH28K152/6009452) |
+| 1 | Power U5: isolated DC/DC module, bulky-part fit | RECOM `ROE-0505S` | [945-1655-5-ND](https://www.digikey.com/en/products/detail/recom-power/ROE-0505S/3461632) |
+| 1 | Power F1: radial resettable fuse, bulky-part fit | Bel Fuse `0ZRE0012FF1C` | [5923-0ZRE0012FF1C-ND](https://www.digikey.com/en/products/detail/bel-fuse-inc/0ZRE0012FF1C/1560205) |
+| 2 | Carrier U4: existing specified 1x8 receptacles, one per row | Samtec `CES-108-01-T-S` | [612-CES-108-01-T-S-ND](https://www.digikey.com/en/products/detail/samtec-inc/CES-108-01-T-S/1104166) |
+| 2 | 1x8 tin square-pin headers, for experimenting with the S3 interface | Samtec `TSW-108-07-T-S` | [612-TSW-108-07-T-S-ND](https://www.digikey.com/en/products/detail/samtec-inc/TSW-108-07-T-S/1101616) |
+
+Molex identifies `1053081208` as a mate of `1053141108`; the
+[manufacturer product information](https://www.molex.com/zh-cn/products/part-detail/1053141108)
+also specifies the header for a 1.6 mm board. These tin contacts are for
+20-22 AWG wire; actual wire diameter and bend radius must match the eventual
+cable. Molex identifies hand tool `638275600` for specified wire types. The
+housing alone is sufficient to check unlaced plug envelope and latch access;
+use representative wires when checking cable clearance. JST pre-crimped lead
+is a fit-test aid, not a validated battery cable or polarity.
+
+**Carrier-to-meter connector: do not overlook this pair.** Meter J5 is Molex
+`0524181010`; the carrier schematic/model calls for its mating
+`0532901080`. Both are listed as one each in the separate
+[`fit-test-digikey-board-mate-review.csv`](fit-test-digikey-board-mate-review.csv)
+so the expensive Marketplace quantities do not silently enter the main list.
+As checked on 2026-12-03, the selected
+[meter receptacle](https://www.digikey.com/en/products/detail/molex/0524181010/481106)
+had a **100-piece minimum** and the
+[carrier header](https://www.digikey.com/en/products/detail/molex/0532901080/917592)
+a **150-piece minimum**; availability and other offers can change. Seek
+samples or an alternative distributor if only one pair is needed. The
+physical mate is documented by DigiKey, but carrier J1's footprint is named
+for a different `53253-1070` series. Compare the purchased parts with the
+printed pads and measured mating seat before drawing any fit conclusion.
+
+The specified Samtec receptacle has a **5.08 mm body**, not the **2.5 mm
+short-header proxy** in the assembly render. The male headers are a
+mechanical experiment: actual pin length, insertion depth, board gap and S3
+pin compatibility remain unverified. If a truly shorter socket is intended,
+source and measure that specific socket and its mate rather than treating this
+pair as proof of the proxy height. The power J1 schematic calls for `1759059`,
+while the footprint identifies a different Phoenix series; check the header
+body, pitch, orientation, pins and footprint against the physical part.
+
+**Not included in either CSV:** one actual
+[LOLIN S3 Mini Pro](https://www.wemos.cc/en/latest/s3/s3_mini_pro.html)
+with integrated TFT (obtain separately or use a measured dummy); one Hi-Link
+`HLK-PM01` for power U4 (obtain separately, or make an accurately measured
+dummy; manufacturer nominal envelope **34.8 x 20.5 x 15 mm**); representative
+wires, glue, card, and tools. Do not substitute a different converter and
+assume its mechanical fit. Use the existing modified enclosure, or separately
+order [Bud DMB-4770](https://www.digikey.com/en/products/detail/bud-industries/DMB-4770/2499326)
+and [DMB-4770-CC clear cover](https://www.digikey.com/en/products/detail/bud-industries/DMB-4770-CC/2486209).
+The current three PCBs use Nano-Fit rather than board-mounted stereo jacks;
+if testing the external stereo adapter leads, source and measure those
+separately. Do not connect real CTs, a battery, or mains to this mockup.
+
 ## Remaining physical and safety gates
 
 Measure the actual enclosure cuts, socket seating, S3 underside clearances
