@@ -170,7 +170,12 @@ mechanical-test shopping list, not a production BOM. In
 `DigiKey Part Number` and `Quantity` if prompted. Review matches, packaging,
 lead times, price, region and quantities before adding to a cart. Multiply
 quantities for additional independent sets; the 20 Nano-Fit contacts provide
-16 positions plus four spares. Prices and stock can change. No order has been
+16 positions plus four spares. **The riser-to-isolator connector quantities
+are one each required for the mockup, not DigiKey's minimum order quantities:**
+the selected Marketplace offers require 100 and 150 respectively. An import
+may reject or increase those quantities. Review those lines before checkout;
+the one-piece Mouser alternatives below avoid the checked DigiKey minimums.
+Prices and stock can change. No order has been
 placed. In the 2026-12-03 DigiKey API check, the specified J1 header and F1
 fuse were out of stock; check backorders and lead times before checkout.
 The low-profile Mill-Max socket and header had 73 and 79 pieces respectively
@@ -190,6 +195,8 @@ the time checked.
 | 1 | JST SH pre-crimped 6-inch socket-to-socket wire; cut in half for two mock leads | JST `ASSHSSH28K152` | [455-3076-ND](https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASSHSSH28K152/6009452) |
 | 1 | Power U5: isolated DC/DC module, bulky-part fit | RECOM `ROE-0505S` | [945-1655-5-ND](https://www.digikey.com/en/products/detail/recom-power/ROE-0505S/3461632) |
 | 1 | Power F1: radial resettable fuse, bulky-part fit | Bel Fuse `0ZRE0012FF1C` | [5923-0ZRE0012FF1C-ND](https://www.digikey.com/en/products/detail/bel-fuse-inc/0ZRE0012FF1C/1560205) |
+| 1 needed | Meter riser J5: 10-position right-angle receptacle, fit on the **back** | Molex `0524181010` | [2266-524181010-23-ND](https://www.digikey.com/en/products/detail/molex/0524181010/481106) (Marketplace minimum 100) |
+| 1 needed | Isolator/carrier J1: mating 10-position vertical header; footprint review required | Molex `0532901080` | [2266-532901080-23-ND](https://www.digikey.com/en/products/detail/molex/0532901080/917592) (Marketplace minimum 150) |
 | 2 | Carrier U4: experimental low-profile 1x8 socket, one per row | Mill-Max `315-47-108-41-004000` | [ED10364-ND](https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/315-47-108-41-004000/8575757) |
 | 2 | S3 interface: mating low-profile 1x8 round-pin header | Mill-Max `335-10-108-00-160000` | [ED10376-ND](https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/335-10-108-00-160000/7746843) |
 
@@ -202,20 +209,26 @@ housing alone is sufficient to check unlaced plug envelope and latch access;
 use representative wires when checking cable clearance. JST pre-crimped lead
 is a fit-test aid, not a validated battery cable or polarity.
 
-**Carrier-to-meter connector: do not overlook this pair.** Meter J5 is Molex
-`0524181010`; the carrier schematic/model calls for its mating
-`0532901080`. Both are listed as one each in the separate
+**Riser-to-isolator connector:** The main CSV now includes both 2 mm pitch,
+10-position parts: the meter J5 right-angle receptacle `0524181010` and
+the isolator/carrier J1 vertical header `0532901080`. The
+[53290 manufacturer drawing](https://docs.rs-online.com/9e1e/0900766b80f757d7.pdf)
+identifies 52418 as its mate. They connect perpendicular boards; their
+3.95 mm mated-height specification is not a vertical assembly height.
+
+On the 2026-12-03 check the DigiKey Marketplace minimums were 100 receptacles
+and 150 headers. For a single pair, Mouser listed
+[538-52418-1010](https://www.mouser.com/ProductDetail/Molex/52418-1010?qs=nDwhpid8gJZv7jcQaDLS%2Fw%3D%3D)
+and [538-53290-1080](https://www.mouser.com/ProductDetail/Molex/53290-1080?qs=9BfFgGvh7CfGA4%2FeN%252Bow9g%3D%3D),
+both with a one-piece minimum and stock at the time checked. Verify the
+current region, availability and checkout quantities. The legacy
 [`fit-test-digikey-board-mate-review.csv`](fit-test-digikey-board-mate-review.csv)
-so the expensive Marketplace quantities do not silently enter the main list.
-As checked on 2026-12-03, the selected
-[meter receptacle](https://www.digikey.com/en/products/detail/molex/0524181010/481106)
-had a **100-piece minimum** and the
-[carrier header](https://www.digikey.com/en/products/detail/molex/0532901080/917592)
-a **150-piece minimum**; availability and other offers can change. Seek
-samples or an alternative distributor if only one pair is needed. The
-physical mate is documented by DigiKey, but carrier J1's footprint is named
-for a different `53253-1070` series. Compare the purchased parts with the
-printed pads and measured mating seat before drawing any fit conclusion.
+contains the **same two lines**; do not import both files as separate orders.
+
+Carrier J1's footprint is named for the different `53253-1070` series even
+though its schematic/model call for `53290-1080`. Compare the purchased
+parts with the printed pads and measured mating seat; footprint, model
+offsets and installed connector engagement remain unverified.
 
 **S3 low-profile pair:** The [Mill-Max 315/335 family mating
 specification](https://www.mill-max.com/products/new/super-low-profile-interconnect-sockets)
