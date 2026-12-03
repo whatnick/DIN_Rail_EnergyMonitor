@@ -32,7 +32,9 @@ TFT top is flush with the metering PCB top and the module lies to its left.
 These dimensions are an illustrative starting datum, not measurements;
 the taller USB proxy may project above the meter. No PCB is modified.
 Meter and carrier datums, connector seating and the assumed short-header
-gap still require physical measurement.
+gap still require physical measurement. The fit-test connector pair selected
+below has a manufacturer-stated **3.94 mm** nominal board gap, not 2.5 mm;
+it has not been incorporated into these renders or collision checks.
 Molex specifies 3.95 mm mated height for the 53290/52418 family, but the
 connector pair mounts perpendicular boards; do not subtract that dimension
 from the assembly's vertical height without a verified mating drawing and
@@ -169,9 +171,11 @@ mechanical-test shopping list, not a production BOM. In
 lead times, price, region and quantities before adding to a cart. Multiply
 quantities for additional independent sets; the 20 Nano-Fit contacts provide
 16 positions plus four spares. Prices and stock can change. No order has been
-placed. In the 2026-12-03 DigiKey API check, the specified J1 header, F1
-fuse and Samtec receptacle were out of stock; check backorders and lead times
-before checkout. Other listed main-file parts had stock at the time checked.
+placed. In the 2026-12-03 DigiKey API check, the specified J1 header and F1
+fuse were out of stock; check backorders and lead times before checkout.
+The low-profile Mill-Max socket and header had 73 and 79 pieces respectively
+in stock, with a one-piece minimum. Other listed main-file parts had stock at
+the time checked.
 
 | Qty | Board / purpose | Manufacturer part | DigiKey number |
 |---:|---|---|---|
@@ -186,8 +190,8 @@ before checkout. Other listed main-file parts had stock at the time checked.
 | 1 | JST SH pre-crimped 6-inch socket-to-socket wire; cut in half for two mock leads | JST `ASSHSSH28K152` | [455-3076-ND](https://www.digikey.com/en/products/detail/jst-sales-america-inc/ASSHSSH28K152/6009452) |
 | 1 | Power U5: isolated DC/DC module, bulky-part fit | RECOM `ROE-0505S` | [945-1655-5-ND](https://www.digikey.com/en/products/detail/recom-power/ROE-0505S/3461632) |
 | 1 | Power F1: radial resettable fuse, bulky-part fit | Bel Fuse `0ZRE0012FF1C` | [5923-0ZRE0012FF1C-ND](https://www.digikey.com/en/products/detail/bel-fuse-inc/0ZRE0012FF1C/1560205) |
-| 2 | Carrier U4: existing specified 1x8 receptacles, one per row | Samtec `CES-108-01-T-S` | [612-CES-108-01-T-S-ND](https://www.digikey.com/en/products/detail/samtec-inc/CES-108-01-T-S/1104166) |
-| 2 | 1x8 tin square-pin headers, for experimenting with the S3 interface | Samtec `TSW-108-07-T-S` | [612-TSW-108-07-T-S-ND](https://www.digikey.com/en/products/detail/samtec-inc/TSW-108-07-T-S/1101616) |
+| 2 | Carrier U4: experimental low-profile 1x8 socket, one per row | Mill-Max `315-47-108-41-004000` | [ED10364-ND](https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/315-47-108-41-004000/8575757) |
+| 2 | S3 interface: mating low-profile 1x8 round-pin header | Mill-Max `335-10-108-00-160000` | [ED10376-ND](https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/335-10-108-00-160000/7746843) |
 
 Molex identifies `1053081208` as a mate of `1053141108`; the
 [manufacturer product information](https://www.molex.com/zh-cn/products/part-detail/1053141108)
@@ -213,14 +217,41 @@ physical mate is documented by DigiKey, but carrier J1's footprint is named
 for a different `53253-1070` series. Compare the purchased parts with the
 printed pads and measured mating seat before drawing any fit conclusion.
 
-The specified Samtec receptacle has a **5.08 mm body**, not the **2.5 mm
-short-header proxy** in the assembly render. The male headers are a
-mechanical experiment: actual pin length, insertion depth, board gap and S3
-pin compatibility remain unverified. If a truly shorter socket is intended,
-source and measure that specific socket and its mate rather than treating this
-pair as proof of the proxy height. The power J1 schematic calls for `1759059`,
-while the footprint identifies a different Phoenix series; check the header
-body, pitch, orientation, pins and footprint against the physical part.
+**S3 low-profile pair:** The [Mill-Max 315/335 family mating
+specification](https://www.mill-max.com/products/new/super-low-profile-interconnect-sockets)
+gives a **3.94 mm nominal PCB-to-PCB gap**, not the render's assumed 2.5 mm.
+That is 1.44 mm more than the proxy, so the existing render does not prove
+fit with these parts. This is not a verified halving of the previous mated
+stack: the old Samtec pair's seated gap was not measured. The 315 socket's
+overall above-board height is 2.11 mm versus 5.08 mm for the old CES socket,
+and the 335 header's insulator is 1.27 mm versus 2.54 mm for the old TSW.
+The socket's 2.11 mm height includes projecting metal, not just plastic.
+
+The [315 family drawing](https://www.mill-max.com/sites/default/files/external/catalog/2018-03/045.2M.pdf)
+includes the selected `-47` plating: gold-flash internal contacts and tin
+shell; the 335 header has gold-plated mating pins. These are **a matched
+pair**, not interchangeable with the Samtec square pins: the socket accepts
+0.38-0.56 mm round leads and the matching header has 0.457 mm round pins.
+The [header drawing](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8900/335-10-108-00-160000.pdf)
+shows a 3.18 mm mating pin, 2.64 mm solder tail and 0.559 mm mounting hole.
+The socket drawing shows a 0.74 mm diameter, 2.08 mm long solder tail.
+Use two parallel 1x8 strips at the carrier U4 row spacing of 22.86 mm.
+
+This selection is for the unpowered cardboard experiment only. The socket
+family is specified for boards up to 1.57 mm thick, while the carrier PCB
+is nominally 1.60 mm. Its U4 drills are 1.016 mm, larger than the socket
+tail; the header's recommended hole is 0.559 mm and the S3 hole dimensions
+and underside clearance have not been verified. Measure the physical parts,
+board holes, seating and laminate thickness; do not assume production solder
+joint or footprint compatibility. Do not mix the 315 socket with the TSW
+0.635 mm square pins, trim pins to force fit, or infer electrical pin
+compatibility. The carrier schematic still specifies the original Samtec
+socket; a production change requires a footprint, thickness, solderability,
+pinout, plating-life and 3D-fit review.
+
+The power J1 schematic calls for `1759059`, while the footprint identifies a
+different Phoenix series; check the header body, pitch, orientation, pins
+and footprint against the physical part.
 
 **Not included in either CSV:** one actual
 [LOLIN S3 Mini Pro](https://www.wemos.cc/en/latest/s3/s3_mini_pro.html)
