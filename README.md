@@ -84,6 +84,9 @@ unpowered; cardboard compliance cannot validate FR4 flex or connector retention.
 and [source hashes / measured PDF dimensions](mechanical/renders/pcb-fit-templates-1to1.json).
 For real connectors and large-part fit testing, see the
 [DigiKey import list and assembly notes](mechanical/README.md#fit-test-parts-and-digikey-import).
+The same fit-test set is also available as a
+[Mouser import list](mechanical/fit-test-mouser.csv); check the
+[Mouser sourcing notes](mechanical/README.md#mouser-import) before ordering.
 
 ## Connectors BOM
 

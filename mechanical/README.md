@@ -164,6 +164,10 @@ python -B .\mechanical\print_fit_templates.py `
 
 ## Fit-test parts and DigiKey import
 
+The equivalent [Mouser import list](fit-test-mouser.csv) is described
+[below](#mouser-import); use one list or the other, not both as separate
+complete orders.
+
 [`fit-test-digikey.csv`](fit-test-digikey.csv) is a **one-set**, unpowered
 mechanical-test shopping list, not a production BOM. In
 [DigiKey My Lists](https://www.digikey.com/en/mylists/), upload the CSV and map
@@ -266,7 +270,28 @@ The power J1 schematic calls for `1759059`, while the footprint identifies a
 different Phoenix series; check the header body, pitch, orientation, pins
 and footprint against the physical part.
 
-**Not included in either CSV:** one actual
+### Mouser import
+
+[`fit-test-mouser.csv`](fit-test-mouser.csv) contains the same 15 items and
+one-set quantities as the DigiKey list, using Mouser part numbers. In
+[Mouser FORTE](https://au.mouser.com/en/help/tools/how-to-create-a-new-bom),
+upload the CSV and map `Mouser Part Number` and `Quantity` to the appropriate
+fields; review the returned manufacturer part, packaging, price and quantity
+before ordering. No order has been placed.
+
+The Nano-Fit contacts use **538-105300-2100-LP**, the loose-piece offer with
+a checked minimum of one, so the list requests 20 rather than a 15,000-piece
+reel or 100-piece cut strip. The two riser connectors are **538-52418-1010**
+and **538-53290-1080**, each with a checked minimum of one. In Mouser API
+checks on 2026-12-02 and 2026-12-03, the JST board header
+**306-BM02BSRSSTBLFSNP** and pre-crimped lead **306-ASSHSSH28K152** showed
+zero stock; check current local availability, packaging and lead times, or
+source those exact parts elsewhere. The API results may be cached, and
+stock and terms change by region and over time. Do not silently substitute
+an unverified connector. All mechanical and electrical cautions above apply
+equally to this list.
+
+**Not included in the distributor CSVs:** one actual
 [LOLIN S3 Mini Pro](https://www.wemos.cc/en/latest/s3/s3_mini_pro.html)
 with integrated TFT (obtain separately or use a measured dummy); one Hi-Link
 `HLK-PM01` for power U4 (obtain separately, or make an accurately measured
